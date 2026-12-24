@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Huasteca 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--jungle:#05201a;--deep:#0a3328;--tq:#35e3c9;--water:#13a8a1;--coral:#ff6a3d;--sand:#f5efe4;--mut:#a7c8be}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--jungle);color:var(--sand);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.big{font-family:Anton,Impact,sans-serif;text-transform:uppercase;line-height:.88;letter-spacing:.005em;margin:0;font-weight:400}
+.it{font-family:"Instrument Serif",Georgia,serif;font-style:italic;text-transform:none;letter-spacing:0}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left));padding-right:max(5vw,16px,env(safe-area-inset-right))}
+.wrap{max-width:1280px;margin:0 auto}
+
+/* grain */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.07;mix-blend-mode:overlay;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* photos + graceful fallback */
+.ph{position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(135deg,var(--deep),var(--water) 70%,var(--tq))}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.22,1,.36,1)}
+.ph:hover img{transform:scale(1.06)}
+.ph.broken img{opacity:0}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 22px 18px;background:linear-gradient(180deg,transparent,rgba(5,32,26,.85));font-weight:600;font-size:17px}
+.ph figcaption small{display:block;font-weight:500;color:var(--tq);font-size:13px;margin-bottom:2px}
+button.ph{border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:zoom-in;width:100%}
+button.ph:focus-visible{outline:3px solid var(--coral);outline-offset:4px}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-content:end;overflow:hidden;padding-bottom:clamp(90px,12vh,140px);padding-top:calc(env(safe-area-inset-top) + 80px)}
+.hero .bg{position:absolute;inset:-4%;background:var(--deep) var(--img) center/cover;filter:saturate(1.15) brightness(.55);animation:kb 28s ease-in-out infinite}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,32,26,.2),rgba(5,32,26,.1) 40%,var(--jungle) 98%)}
+.hero .in{position:relative;z-index:2}
+.word{font-size:clamp(76px,20.5vw,330px);background:var(--img) center 40%/cover,linear-gradient(120deg,var(--tq),var(--water) 50%,var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 40px rgba(0,0,0,.35));margin-left:-.04em}
+.word.solid{background:none;color:var(--sand)}
+.sub{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:18px}
+.sub .it{font-size:clamp(30px,4.4vw,56px);color:var(--tq);line-height:1}
+.chip{display:inline-flex;gap:10px;align-items:center;border:1.5px solid rgba(245,239,228,.35);border-radius:999px;padding:10px 18px;font-weight:600;backdrop-filter:blur(8px);background:rgba(5,32,26,.35)}
+.chip b{color:var(--coral)}
+@keyframes kb{50%{transform:scale(1.08) translate3d(-1%,-1%,0)}}
+
+/* route */
+.route{padding-block:clamp(70px,10vw,130px)}
+.route h2{font-size:clamp(44px,8vw,110px)}
+.route h2 .it{color:var(--tq)}
+.stops{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.stops::before,.stops::after{content:"";position:absolute;top:13px;left:8%;right:8%;height:4px;border-radius:4px;background:rgba(245,239,228,.14)}
+.stops::after{background:linear-gradient(90deg,var(--tq),var(--coral));transform-origin:left;transform:scaleX(0);transition:transform 2.2s cubic-bezier(.22,1,.36,1)}
+.stops.on::after{transform:scaleX(1)}
+.stops li{text-align:center;position:relative;z-index:1}
+.stops i{display:block;width:30px;height:30px;margin:0 auto 14px;border-radius:50%;background:var(--jungle);border:4px solid var(--tq)}
+.stops li:last-child i{border-color:var(--coral)}
+.stops b{display:block;font:clamp(18px,2.1vw,28px)/1 Anton,sans-serif;text-transform:uppercase}
+.stops span{color:var(--mut);font-size:14px}
+@media(max-width:760px){
+ .stops{grid-template-columns:minmax(0,1fr);gap:26px}
+ .stops::before,.stops::after{top:6px;bottom:6px;left:13px;right:auto;width:4px;height:auto}
+ .stops::after{transform:scaleY(0);transform-origin:top}.stops.on::after{transform:scaleY(1)}
+ .stops li{text-align:left;display:grid;grid-template-columns:30px 1fr;column-gap:18px;align-items:center}
+ .stops i{margin:0;grid-row:span 2}
+}
+
+/* day chapters */
+.day{padding-block:clamp(60px,9vw,120px);border-top:1px solid rgba(245,239,228,.08)}
+.day .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px);align-items:start}
+.day.flip .grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr)}
+.day.flip .txt{order:2}
+.txt{position:sticky;top:90px}
+.num{font:clamp(120px,17vw,250px)/.8 Anton,sans-serif;color:transparent;-webkit-text-stroke:2px var(--tq);display:block;margin-bottom:14px}
+.when{display:inline-block;background:var(--coral);color:#2b0c02;font-weight:700;border-radius:999px;padding:6px 14px;font-size:14px}
+.txt h2{font-size:clamp(46px,6.4vw,92px);margin-top:16px}
+.txt p{font-size:clamp(17px,1.5vw,20px);color:var(--mut);max-width:34ch;margin:18px 0 0}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pics .tall{grid-row:span 2;aspect-ratio:3/4.4}
+.pics .sq{aspect-ratio:1}
+.pics .wide{grid-column:1/-1;aspect-ratio:16/10}
+@media(max-width:860px){.day .grid,.day.flip .grid{grid-template-columns:minmax(0,1fr)}.day.flip .txt{order:0}.txt{position:static}}
+
+/* spotlight */
+.spot{position:relative;min-height:92svh;display:grid;align-content:end;overflow:hidden}
+.spot .ph{position:absolute;inset:0;border-radius:0}
+.spot .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,32,26,.1) 30%,rgba(5,32,26,.92));pointer-events:none}
+.spot .in{position:relative;z-index:2;padding-block:70px;pointer-events:none}
+.spot .num{-webkit-text-stroke-color:var(--sand)}
+.spot h2{font-size:clamp(56px,11vw,170px)}
+.spot p{font-size:20px;color:var(--sand);opacity:.85;margin:16px 0 0;max-width:40ch}
+.stat{display:flex;gap:40px;flex-wrap:wrap;margin-top:28px}
+.stat div{font:clamp(40px,5vw,64px)/1 Anton,sans-serif;color:var(--tq)}
+.stat span{display:block;font:500 14px Inter,sans-serif;color:var(--sand);opacity:.8;margin-top:6px;text-transform:none}
+
+/* film strip */
+.strip{padding-block:clamp(70px,9vw,120px)}
+.strip h2{font-size:clamp(44px,7vw,96px)}
+.reel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px max(5vw,16px) 12px;scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.reel .ph{flex:0 0 min(78vw,380px);aspect-ratio:3/4;scroll-snap-align:center}
+.reel .ph:nth-child(even){margin-top:46px}
+.ctrl{display:flex;gap:10px}
+.ctrl button,.lb button{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(245,239,228,.35);background:rgba(5,32,26,.5);color:var(--sand);font-size:22px;cursor:pointer}
+.ctrl button:focus-visible,.lb button:focus-visible{outline:3px solid var(--coral)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+
+/* end */
+.end{position:relative;min-height:90svh;display:grid;place-items:center;text-align:center;overflow:hidden}
+.end .bg{position:absolute;inset:0;background:var(--deep) var(--img) center/cover;filter:brightness(.45) saturate(1.2)}
+.end::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 60%,rgba(19,168,161,.35),transparent 60%),linear-gradient(180deg,var(--jungle),transparent 30%,transparent 70%,var(--jungle))}
+.end .in{position:relative;z-index:2}
+.end h2{font-size:clamp(60px,13vw,200px)}
+.end .it{font-size:clamp(30px,4.5vw,60px);color:var(--tq);display:block;margin-top:10px}
+
+/* nav */
+nav{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;max-width:94vw}
+nav div{display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(5,32,26,.78);backdrop-filter:blur(14px);border:1px solid rgba(245,239,228,.16);overflow-x:auto;scrollbar-width:none}
+nav a{white-space:nowrap;text-decoration:none;font-weight:600;font-size:14px;padding:10px 16px;border-radius:999px;color:rgba(245,239,228,.75)}
+nav a.on{background:var(--tq);color:var(--jungle)}
+.brand{position:fixed;top:calc(16px + env(safe-area-inset-top));left:max(5vw,16px);z-index:40;font:22px/1 Anton,sans-serif;text-transform:uppercase;text-decoration:none;letter-spacing:.02em}
+.brand span{color:var(--tq)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:70;background:rgba(3,20,16,.96);display:grid;grid-template-rows:auto 1fr auto;padding:calc(16px + env(safe-area-inset-top)) max(4vw,16px) calc(24px + env(safe-area-inset-bottom))}
+.lb[hidden]{display:none}
+.lb .top{display:flex;justify-content:space-between;align-items:center}
+.lb img{max-height:100%;max-width:100%;margin:auto;object-fit:contain;border-radius:12px}
+.lb .stage{display:grid;place-items:center;min-height:0;padding:16px 0}
+.lb .bot{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.lb h3{font:clamp(28px,4vw,46px)/1 Anton,sans-serif;text-transform:uppercase;margin:0}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<a class="brand" href="#inicio">Huasteca <span>'27</span></a>
+
+<!-- HERO -->
+<header id="inicio" class="hero pad" style="--img:url('https://images.unsplash.com/photo-1621698834442-cca002c6fef1?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D')">
+  <div class="bg"></div>
+  <div class="in wrap" style="width:100%">
+    <h1 class="big word">Huasteca</h1>
+    <div class="sub">
+      <span class="it">Potosina</span>
+      <span class="chip">31 dic <b>→</b> 3 ene</span>
+      <span class="chip" id="cd">Faltan pocos días</span>
+    </div>
+  </div>
+</header>
+
+<!-- ROUTE -->
+<section class="route pad" id="ruta">
+  <div class="wrap">
+    <h2 class="big rv">La <span class="it">ruta</span></h2>
+    <ol class="stops" id="stops">
+      <li><i></i><b>Querétaro</b></li>
+      <li><i></i><b>SLP</b></li>
+      <li><i></i><b>Rioverde</b></li>
+      <li><i></i><b>Tamasopo</b></li>
+      <li><i></i><b>Cd. Valles</b></li>
+      <li><i></i><b>Tamul</b></li>
+    </ol>
+  </div>
+</section>
+
+<!-- DAY 1 -->
+<section class="day pad" id="d1">
+  <div class="wrap grid">
+    <div class="txt rv">
+      <span class="num">01</span>
+      <span class="when">Jueves 31</span>
+      <h2 class="big">Salimos</h2>
+    </div>
+    <div class="pics">
+      <button class="ph tall rv" data-i="0" data-name="Querétaro"><img loading="lazy" alt="Querétaro" src="https://images.unsplash.com/photo-1679157381725-a9c451f77462?q=80&w=772&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"><figcaption>Querétaro</figcaption></button>
+      <button class="ph tall rv" data-i="1" data-name="San Luis Potosí"><img loading="lazy" alt="San Luis Potosí" src="https://plus.unsplash.com/premium_photo-1680101647516-98cf43a797d0?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"><figcaption>San Luis Potosí</figcaption></button>
+    </div>
+  </div>
+</section>
+
+<!-- DAY 2 -->
+<section class="day flip pad" id="d2">
+  <div class="wrap grid">
+    <div class="txt rv">
+      <span class="num">02</span>
+      <span class="when">Viernes 1</span>
+      <h2 class="big">Agua <span class="it">turquesa</span></h2>
+    </div>
+    <div class="pics">
+      <button class="ph wide rv" data-i="2" data-name="Media Luna"><img loading="lazy" alt="Laguna de la Media Luna" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFm91lT17ECtWrvzdCEEMQUuogD-qSDoHxCWNrXP1CPbnnl2YbYpFp3Qc&s=10"><figcaption>Laguna de la Media Luna</figcaption></button>
+      <button class="ph sq rv" data-i="3" data-name="Rioverde"><img loading="lazy" alt="Rioverde" src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Parroquia_de_Santa_Catarina_de_Alejandr%C3%ADa_Rioverde.jpg?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original"><figcaption>Rioverde</figcaption></button>
+      <button class="ph sq rv" data-i="4" data-name="Puente de Dios"><img loading="lazy" alt="Puente de Dios" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKNYGJE_wbTWkk2ki8YAVeLen7DqboNelzMf__9OoINVEwLxr4YwcL60s&s=10"><figcaption>Puente de Dios</figcaption></button>
+    </div>
+  </div>
+</section>
+
+<!-- DAY 3 spotlight -->
+<section class="spot pad" id="d3">
+  <button class="ph" data-i="7" data-name="Cascada de Tamul" aria-label="Ver foto de la Cascada de Tamul"><img loading="lazy" alt="Cascada de Tamul" src="https://www.huasteca-potosina.com/_next/image?url=%2Fimagenes%2Fcascada-de-tamul%2Fhero.jpg&w=3840&q=75"></button>
+  <div class="in wrap" style="width:100%">
+    <span class="num rv">03</span>
+    <span class="when rv">Sábado 2</span>
+    <h2 class="big rv">Tamul</h2>
+  </div>
+</section>
+
+<!-- DAY 4 -->
+<section class="day pad" id="d4">
+  <div class="wrap grid">
+    <div class="txt rv">
+      <span class="num">04</span>
+      <span class="when">Domingo 3</span>
+      <h2 class="big">Saltar</h2>
+    </div>
+    <div class="pics">
+      <button class="ph wide rv" data-i="6" data-name="Cascadas de Micos"><img loading="lazy" alt="Cascadas de Micos" src="https://foodandpleasure.com/wp-content/uploads/2022/04/cascadas-micos-adventureland5.jpg"><figcaption>Cascadas de Micos</figcaption></button>
+      <button class="ph sq rv" data-i="5" data-name="Ciudad Valles"><img loading="lazy" alt="Ciudad Valles" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJdoBisTtb8Wu7SA_LpTAAe6b2M0k5n_wxQgBFdQNZtE0JBK1tBKJHyGE6&s=10"><figcaption>Ciudad Valles</figcaption></button>
+      <button class="ph sq rv" data-i="8" data-name="Minas Viejas"><img loading="lazy" alt="Cascada de Minas Viejas" src="https://www.huasteca-potosina.com/_next/image?url=%2Fimagenes%2Fcascadas-minas-viejas%2Fhero.jpg&w=3840&q=75"><figcaption>Minas Viejas</figcaption></button>
+    </div>
+  </div>
+</section>
+
+<!-- FILM STRIP -->
+<section class="strip" id="galeria">
+  <div class="wrap pad head">
+    <h2 class="big rv">Fotos</h2>
+    <div class="ctrl"><button id="pv" aria-label="Anterior">←</button><button id="nx" aria-label="Siguiente">→</button></div>
+  </div>
+  <div class="reel" id="reel"></div>
+</section>
+
+<!-- END -->
+<section class="end pad" id="fin" style="--img:url('https://www.huasteca-potosina.com/_next/image?url=%2Fimagenes%2Fcascada-de-tamul%2Fhero.jpg&w=3840&q=75')">
+  <div class="bg"></div>
+  <div class="in rv">
+    <h2 class="big">Feliz 2027</h2>
+    <span class="it">desde la Huasteca</span>
+  </div>
+</section>
+
+<nav aria-label="Secciones"><div id="nav">
+  <a href="#ruta" data-s="ruta">Ruta</a><a href="#d1" data-s="d1">Jue</a><a href="#d2" data-s="d2">Vie</a><a href="#d3" data-s="d3">Sáb</a><a href="#d4" data-s="d4">Dom</a><a href="#galeria" data-s="galeria">Fotos</a>
+</div></nav>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto">
+  <div class="top"><span id="lbc"></span><button id="lbx" aria-label="Cerrar">✕</button></div>
+  <div class="stage"><img id="lbi" alt=""></div>
+  <div class="bot"><button id="lbp" aria-label="Anterior">←</button><div style="text-align:center"><small id="lbt" style="color:var(--tq);font-weight:600"></small><h3 id="lbn"></h3></div><button id="lbn2" aria-label="Siguiente">→</button></div>
+</div>
+
+<script>
+{
+const photos=[...document.querySelectorAll('button.ph[data-i]')].map(b=>({i:+b.dataset.i,src:b.querySelector('img').src,name:b.dataset.name,tag:(b.querySelector('small')||{}).textContent||''})).sort((a,b)=>a.i-b.i);
+
+// fallback for images that fail
+const fail=img=>img.closest('.ph')&&img.closest('.ph').classList.add('broken');
+document.querySelectorAll('.ph img').forEach(img=>{img.addEventListener('error',()=>fail(img));if(img.complete&&!img.naturalWidth)fail(img);});
+
+// film strip
+const reel=document.getElementById('reel');
+reel.innerHTML=photos.map(p=>'<button class="ph" data-i="'+p.i+'" data-name="'+p.name.replace(/"/g,'&quot;')+'"><img loading="lazy" alt=""><figcaption></figcaption></button>').join('');
+[...reel.children].forEach((b,k)=>{const p=photos[k],img=b.querySelector('img');img.alt=p.name;img.addEventListener('error',()=>fail(img));img.src=p.src;b.querySelector('figcaption').append(p.name);});
+const step=d=>reel.scrollBy({left:d*reel.clientWidth*.7,behavior:'smooth'});
+document.getElementById('pv').onclick=()=>step(-1);document.getElementById('nx').onclick=()=>step(1);
+
+// countdown to 31 dic 2026 2:00 PM (CDMX)
+const T=Date.parse('2026-12-31T14:00:00-06:00'),cd=document.getElementById('cd');
+const tick=()=>{const ms=T-Date.now();if(ms<=0){cd.innerHTML='¡Ya estamos <b>en camino</b>!';return}
+ const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+ cd.innerHTML='Faltan <b>'+d+'</b> d <b>'+h+'</b> h <b>'+m+'</b> min';};
+tick();setInterval(tick,30000);
+
+// reveal + route line
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv,#stops').forEach(el=>io.observe(el));
+
+// active nav
+const links=[...document.querySelectorAll('#nav a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['ruta','d1','d2','d3','d4','galeria'].forEach(id=>so.observe(document.getElementById(id)));
+
+// lightbox
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');let cur=0;
+const show=k=>{cur=(k+photos.length)%photos.length;const p=photos[cur];lbi.src=p.src;lbi.alt=p.name;
+ document.getElementById('lbn').textContent=p.name;document.getElementById('lbt').textContent=p.tag;
+ document.getElementById('lbc').textContent=String(cur+1).padStart(2,'0')+' / '+String(photos.length).padStart(2,'0');};
+document.addEventListener('click',e=>{const b=e.target.closest('button.ph[data-i]');if(!b)return;show(photos.findIndex(p=>p.i===+b.dataset.i));lb.hidden=false;document.body.style.overflow='hidden';document.getElementById('lbx').focus();});
+const close=()=>{lb.hidden=true;document.body.style.overflow='';};
+document.getElementById('lbx').onclick=close;
+document.getElementById('lbp').onclick=()=>show(cur-1);document.getElementById('lbn2').onclick=()=>show(cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('stage'))close()});
+document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+}
+</script>
+</body>
+</html>
