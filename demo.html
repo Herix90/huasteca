@@ -3,29 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>La Huasteca Potosina — Experiencia Visual</title>
+    <title>La Huasteca Potosina — Recorrido Visual</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Cormorant Garamond & Inter -->
+    <!-- Google Fonts: Playfair Display & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <script>
+        // Custom Tailwind Theme Configuration
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
                         sans: ['"Inter"', 'sans-serif'],
                     },
                     colors: {
-                        obsidian: '#0b120f',
-                        forestDark: '#101a16',
-                        ivory: '#f4f1ea',
-                        turquoise: '#1fb5a3',
+                        obsidian: '#070b0a',
+                        cardDark: '#101816',
+                        ivory: '#f3f1ed',
+                        turquoise: '#2dd4bf',
                         goldMuted: '#d4af37',
                     }
                 }
@@ -34,467 +35,432 @@
     </script>
 
     <style>
+        /* Base dark obsidian styling */
         body {
-            background-color: #0b120f;
-            color: #f4f1ea;
+            background-color: #070b0a;
+            color: #f3f1ed;
         }
 
         /* Ken Burns slow atmospheric zoom for Hero */
         @keyframes kenBurns {
             0% { transform: scale(1) translate3d(0, 0, 0); }
-            50% { transform: scale(1.09) translate3d(-1%, -0.5%, 0); }
+            50% { transform: scale(1.1) translate3d(-1.5%, -0.5%, 0); }
             100% { transform: scale(1) translate3d(0, 0, 0); }
         }
         .animate-ken-burns {
-            animation: kenBurns 26s ease-in-out infinite;
+            animation: kenBurns 24s ease-in-out infinite;
             will-change: transform;
         }
 
         /* Subtle scroll-down pulse */
         @keyframes floatDown {
-            0%, 100% { transform: translateY(0); opacity: 0.55; }
+            0%, 100% { transform: translateY(0); opacity: 0.6; }
             50% { transform: translateY(7px); opacity: 1; }
         }
         .animate-float-down {
-            animation: floatDown 2.2s ease-in-out infinite;
+            animation: floatDown 2s ease-in-out infinite;
         }
 
-        /* IntersectionObserver Scroll Reveal */
+        /* Card Reveal Animation */
         .reveal {
             opacity: 0;
-            transform: translateY(28px);
-            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(24px) scale(0.98);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: opacity, transform;
         }
         .reveal.is-visible {
             opacity: 1;
-            transform: translateY(0);
+            transform: translateY(0) scale(1);
         }
 
-        /* Image Card Hover Zoom & Gradient Reveal */
-        .photo-frame img {
-            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        /* Dynamic Bento Card Hover Effects */
+        .bento-card {
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease;
         }
-        .photo-frame:hover img {
-            transform: scale(1.06);
+        .bento-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(45, 212, 191, 0.45);
+            box-shadow: 0 20px 40px -15px rgba(45, 212, 191, 0.15);
         }
-        .photo-overlay {
-            background: linear-gradient(180deg, rgba(11,18,15,0) 35%, rgba(11,18,15,0.88) 100%);
-            transition: opacity 0.5s ease;
+        .bento-card img {
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
         }
-
-        /* Hide scrollbar on floating pill nav */
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .bento-card:hover img {
+            transform: scale(1.07);
+        }
+        .bento-overlay {
+            background: linear-gradient(180deg, rgba(7,11,10,0.05) 30%, rgba(7,11,10,0.5) 65%, rgba(7,11,10,0.92) 100%);
+        }
+        .bento-card .expand-icon {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.3s ease;
+        }
+        .bento-card:hover .expand-icon {
+            opacity: 1;
+            transform: scale(1);
+        }
 
         /* Lightbox transition */
         #lightbox {
-            transition: opacity 0.35s ease;
+            transition: opacity 0.3s ease;
         }
+
+        /* Hide scrollbar on filter bar */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
 <body class="bg-obsidian text-ivory font-sans antialiased selection:bg-turquoise/30 selection:text-ivory overflow-x-hidden">
 
-    <!-- Minimal Top Brand Mark -->
-    <header class="fixed top-0 inset-x-0 z-40 px-6 sm:px-10 py-5 flex items-center justify-between pointer-events-none">
-        <a href="#inicio" class="pointer-events-auto font-serif text-lg sm:text-xl tracking-wide text-ivory/90 hover:text-ivory transition-colors drop-shadow-md">
-            Huasteca <span class="italic text-goldMuted">Potosina</span>
+    <!-- Minimal Fixed Top Header -->
+    <header class="fixed top-0 inset-x-0 z-40 px-6 sm:px-10 py-4 flex items-center justify-between bg-gradient-to-b from-obsidian/80 to-transparent pointer-events-none">
+        <a href="#inicio" class="pointer-events-auto font-serif text-lg sm:text-xl tracking-wide text-ivory/95 hover:text-turquoise transition-colors drop-shadow-md">
+            La Huasteca <span class="italic text-goldMuted">Potosina</span>
         </a>
-        <span class="hidden sm:inline-block text-[10px] uppercase tracking-[0.28em] text-ivory/60">
-            Colección Fotográfica · 06 Destinos
-        </span>
+        <a href="#galeria" class="pointer-events-auto text-[10px] uppercase tracking-[0.28em] text-ivory/80 hover:text-turquoise transition-colors border border-ivory/20 hover:border-turquoise/50 px-3.5 py-1.5 rounded-full backdrop-blur-md">
+            Explorar Ruta
+        </a>
     </header>
 
-    <!-- 1. Full-Bleed Atmospheric Hero Section -->
-    <section id="inicio" class="relative w-full h-screen min-h-[640px] flex flex-col items-center justify-center overflow-hidden">
-        <!-- Ken Burns Cover Photo -->
+    <!-- 1. Full-bleed Hero Cover (88vh) -->
+    <section id="inicio" class="relative w-full h-[88vh] min-h-[560px] flex flex-col items-center justify-center overflow-hidden">
         <img
-            src="https://images.unsplash.com/photo-1518182170546-07661fd94144?auto=format&fit=crop&w=2200&q=85"
-            onerror="this.src='https://placehold.co/1920x1080/0b120f/f4f1ea?text=La+Huasteca+Potosina'"
-            alt="La Huasteca Potosina — Selva y cascadas"
+            src="https://images.unsplash.com/photo-1621698834442-cca002c6fef1?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+            onerror="this.src='https://placehold.co/1920x1080/070b0a/f3f1ed?text=La+Huasteca+Potosina'"
+            alt="La Huasteca Potosina"
             class="absolute inset-0 w-full h-full object-cover animate-ken-burns"
         >
-        <!-- Cinematic Vignette Overlay -->
-        <div class="absolute inset-0 bg-gradient-to-b from-obsidian/55 via-obsidian/30 to-obsidian"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-obsidian/50 via-obsidian/30 to-obsidian"></div>
 
-        <!-- Floating Title -->
+        <!-- Editorial Title -->
         <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
-            <p class="text-[11px] sm:text-xs uppercase tracking-[0.38em] text-turquoise font-medium mb-5">
+            <p class="text-[11px] sm:text-xs uppercase tracking-[0.38em] text-turquoise font-medium mb-4">
                 San Luis Potosí · México
             </p>
-            <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl font-medium tracking-tight text-ivory leading-[1.02] drop-shadow-lg">
+            <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl font-medium tracking-tight text-ivory leading-[1.03] drop-shadow-lg">
                 La Huasteca<br><span class="italic text-ivory/90">Potosina</span>
             </h1>
-            <p class="mt-6 text-sm sm:text-base font-light tracking-[0.2em] uppercase text-ivory/75">
-                Una experiencia visual
+            <p class="mt-5 text-xs sm:text-sm font-light tracking-[0.26em] uppercase text-ivory/80">
+                9 Paradas · Un Recorrido Visual
             </p>
         </div>
 
-        <!-- Gentle Scroll-Down Indicator -->
-        <a href="#micos" aria-label="Descubrir" class="absolute bottom-12 sm:bottom-20 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-ivory/70 hover:text-ivory transition-colors">
-            <span class="text-[10px] uppercase tracking-[0.3em]">Explorar</span>
+        <!-- Floating Scroll-down Hint -->
+        <a href="#galeria" aria-label="Desplazar a la galería" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 text-ivory/75 hover:text-turquoise transition-colors">
+            <span class="text-[10px] uppercase tracking-[0.3em]">Galería</span>
             <i data-lucide="chevron-down" class="w-5 h-5 animate-float-down"></i>
         </a>
     </section>
 
-    <!-- 2. Editorial Photo-Essay Content (Injected via JS) -->
-    <main id="lookbook-main" class="pb-32"></main>
+    <!-- 2. Dynamic Bento Gallery -->
+    <main id="galeria" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-28">
+
+        <!-- Interactive Category Filters -->
+        <div class="flex items-center justify-center gap-2 mb-8 overflow-x-auto no-scrollbar py-2">
+            <button type="button" data-filter="all" class="filter-btn active px-4 py-1.5 rounded-full text-[11px] font-medium uppercase tracking-widest border transition-all bg-ivory text-obsidian border-ivory">
+                Todas (9)
+            </button>
+            <button type="button" data-filter="ruta" class="filter-btn px-4 py-1.5 rounded-full text-[11px] font-medium uppercase tracking-widest border transition-all bg-cardDark/80 text-ivory/75 border-ivory/15 hover:border-turquoise/50 hover:text-ivory">
+                Ruta &amp; Ciudades
+            </button>
+            <button type="button" data-filter="manantial" class="filter-btn px-4 py-1.5 rounded-full text-[11px] font-medium uppercase tracking-widest border transition-all bg-cardDark/80 text-ivory/75 border-ivory/15 hover:border-turquoise/50 hover:text-ivory">
+                Manantiales
+            </button>
+            <button type="button" data-filter="cascadas" class="filter-btn px-4 py-1.5 rounded-full text-[11px] font-medium uppercase tracking-widest border transition-all bg-cardDark/80 text-ivory/75 border-ivory/15 hover:border-turquoise/50 hover:text-ivory">
+                Cascadas
+            </button>
+        </div>
+
+        <!-- Tight, Asymmetric 12-Column Bento Grid -->
+        <div id="bento-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 auto-rows-[260px] sm:auto-rows-[280px] lg:auto-rows-[260px]">
+
+            <!-- 01. Querétaro -->
+            <button type="button" data-photo-index="0" data-category="ruta" class="lightbox-trigger bento-card group relative lg:col-span-4 rounded-2xl overflow-hidden bg-cardDark border border-ivory/10 text-left reveal focus:outline-none">
+                <img src="https://images.unsplash.com/photo-1679157381725-a9c451f77462?q=80&w=772&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" onerror="this.src='https://placehold.co/800x600/101816/f3f1ed?text=Queretaro'" alt="Querétaro" loading="lazy" class="w-full h-full object-cover">
+                <div class="bento-overlay absolute inset-0 flex flex-col justify-between p-5">
+                    <div class="flex items-center justify-between">
+                        <span class="font-serif italic text-goldMuted text-sm bg-obsidian/50 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-ivory/10">01</span>
+                        <span class="expand-icon w-8 h-8 rounded-full bg-obsidian/60 backdrop-blur-md flex items-center justify-center text-ivory border border-ivory/15"><i data-lucide="maximize-2" class="w-3.5 h-3.5"></i></span>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase tracking-[0.26em] text-turquoise font-medium block mb-0.5">Punto de partida</span>
+                        <h2 class="font-serif text-2xl text-ivory leading-tight">Querétaro</h2>
+                    </div>
+                </div>
+            </button>
+
+            <!-- 02. San Luis Potosí -->
+            <button type="button" data-photo-index="1" data-category="ruta" class="lightbox-trigger bento-card group relative lg:col-span-4 rounded-2xl overflow-hidden bg-cardDark border border-ivory/10 text-left reveal focus:outline-none">
+                <img src="https://plus.unsplash.com/premium_photo-1680101647516-98cf43a797d0?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" onerror="this.src='https://placehold.co/800x600/101816/f3f1ed?text=San+Luis+Potosi'" alt="San Luis Potosí" loading="lazy" class="w-full h-full object-cover">
+                <div class="bento-overlay absolute inset-0 flex flex-col justify-between p-5">
+                    <div class="flex items-center justify-between">
+                        <span class="font-serif italic text-goldMuted text-sm bg-obsidian/50 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-ivory/10">02</span>
+                        <span class="expand-icon w-8 h-8 rounded-full bg-obsidian/60 backdrop-blur-md flex items-center justify-center text-ivory border border-ivory/15"><i data-lucide="maximize-2" class="w-3.5 h-3.5"></i></span>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase tracking-[0.26em] text-turquoise font-medium block mb-0.5">Primera parada</span>
+                        <h2 class="font-serif text-2xl text-ivory leading-tight">San Luis Potosí</h2>
+                    </div>
+                </div>
+            </button>
+
+            <!-- 03. Rioverde (Tall Vertical Card) -->
+            <button type="button" data-photo-index="3" data-category="ruta" class="lightbox-trigger bento-card group relative lg:col-span-4 lg:row-span-2 rounded-2xl overflow-hidden bg-cardDark border border-ivory/10 text-left reveal focus:outline-none">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Parroquia_de_Santa_Catarina_de_Alejandr%C3%ADa_Rioverde.jpg?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original" onerror="this.src='https://placehold.co/800x1000/101816/f3f1ed?text=Rioverde'" alt="Rioverde" loading="lazy" class="w-full h-full object-cover">
+                <div class="bento-overlay absolute inset-0 flex flex-col justify-between p-5 sm:p-6">
+                    <div class="flex items-center justify-between">
+                        <span class="font-serif italic text-goldMuted text-sm bg-obsidian/50 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-ivory/10">03</span>
+                        <span class="expand-icon w-8 h-8 rounded-full bg-obsidian/60 backdrop-blur-md flex items-center justify-center text-ivory border border-ivory/15"><i data-lucide="maximize-2" class="w-3.5 h-3.5"></i></span>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase tracking-[0.26em] text-turquoise font-medium block mb-0.5">Parada gastronómica</span>
+                        <h2 class="font-serif text-3xl text-ivory leading-tight">Rioverde</h2>
+                    </div>
+                </div>
+            </button>
+
+            <!-- 04. Laguna de la Media Luna (Wide Feature) -->
+            <button type="button" data-photo-index="2" data-category="manantial" class="lightbox-trigger bento-card group relative lg:col-span-8 rounded-2xl overflow-hidden bg-cardDark border border-ivory/10 text-left reveal focus:outline-none">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFm91lT17ECtWrvzdCEEMQUuogD-qSDoHxCWNrXP1CPbnnl2YbYpFp3Qc&s=10" onerror="this.src='https://placehold.co/1200x600/101816/f3f1ed?text=Media+Luna'" alt="Laguna de la Media Luna" loading="lazy" class="w-full h-full object-cover object-bottom">
+                <div class="bento-overlay absolute inset-0 flex flex-col justify-between p-5 sm:p-6">
+                    <div class="flex items-center justify-between">
+                        <span class="font-serif italic text-goldMuted text-sm bg-obsidian/50 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-ivory/10">04</span>
+                        <span class="expand-icon w-8 h-8 rounded-full bg-obsidian/60 backdrop-blur-md flex items-center justify-center text-ivory border border-ivory/15"><i data-lucide="maximize-2" class="w-3.5 h-3.5"></i></span>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase tracking-[0.26em] text-turquoise font-medium block mb-0.5">Manantial</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl text-ivory leading-tight">Laguna de la Media Luna</h2>
+                    </div>
+                </div>
+            </button>
+
+            <!-- 05. Cascada de Tamul (Large Hero Spotlight) -->
+            <button type="button" data-photo-index="7" data-category="cascadas" class="lightbox-trigger bento-card group relative sm:col-span-2 lg:col-span-8 lg:row-span-2 rounded-2xl overflow-hidden bg-cardDark border border-ivory/10 text-left reveal focus:outline-none">
+                <img src="https://www.huasteca-potosina.com/_next/image?url=%2Fimagenes%2Fcascada-de-tamul%2Fhero.jpg&w=3840&q=75" onerror="this.src='https://placehold.co/1280x720/101816/f3f1ed?text=Cascada+de+Tamul'" alt="Cascada de Tamul" loading="lazy" class="w-full h-full object-cover">
+                <div class="bento-overlay absolute inset-0 flex flex-col justify-between p-6 sm:p-8">
+                    <div class="flex items-center justify-between">
+                        <span class="font-serif italic text-goldMuted text-sm bg-obsidian/50 backdrop-blur-md px-3 py-1 rounded-full border border-ivory/10">05 · Joya de la Ruta</span>
+                        <span class="expand-icon w-9 h-9 rounded-full bg-obsidian/60 backdrop-blur-md flex items-center justify-center text-ivory border border-ivory/15"><i data-lucide="maximize-2" class="w-4 h-4"></i></span>
+                    </div>
+                    <div>
+                        <span class="text-[11px] uppercase tracking-[0.28em] text-turquoise font-medium block mb-1">Río Tampaón · 105 metros de caída</span>
+                        <h2 class="font-serif text-3xl sm:text-5xl text-ivory leading-tight">Cascada de Tamul</h2>
+                    </div>
+                </div>
+            </button>
+
+            <!-- 06. Puente de Dios -->
+            <button type="button" data-photo-index="4" data-category="manantial" class="lightbox-trigger bento-card group relative lg:col-span-4 rounded-2xl overflow-hidden bg-cardDark border border-ivory/10 text-left reveal focus:outline-none">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKNYGJE_wbTWkk2ki8YAVeLen7DqboNelzMf__9OoINVEwLxr4YwcL60s&s=10" onerror="this.src='https://placehold.co/800x600/101816/f3f1ed?text=Puente+de+Dios'" alt="Puente de Dios" loading="lazy" class="w-full h-full object-cover">
+                <div class="bento-overlay absolute inset-0 flex flex-col justify-between p-5">
+                    <div class="flex items-center justify-between">
+                        <span class="font-serif italic text-goldMuted text-sm bg-obsidian/50 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-ivory/10">06</span>
+                        <span class="expand-icon w-8 h-8 rounded-full bg-obsidian/60 backdrop-blur-md flex items-center justify-center text-ivory border border-ivory/15"><i data-lucide="maximize-2" class="w-3.5 h-3.5"></i></span>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase tracking-[0.26em] text-turquoise font-medium block mb-0.5">Tamasopo</span>
+                        <h2 class="font-serif text-2xl text-ivory leading-tight">Puente de Dios</h2>
+                    </div>
+                </div>
+            </button>
+
+            <!-- 07. Ciudad Valles -->
+            <button type="button" data-photo-index="5" data-category="ruta" class="lightbox-trigger bento-card group relative lg:col-span-4 rounded-2xl overflow-hidden bg-cardDark border border-ivory/10 text-left reveal focus:outline-none">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJdoBisTtb8Wu7SA_LpTAAe6b2M0k5n_wxQgBFdQNZtE0JBK1tBKJHyGE6&s=10" onerror="this.src='https://placehold.co/800x600/101816/f3f1ed?text=Ciudad+Valles'" alt="Ciudad Valles" loading="lazy" class="w-full h-full object-cover">
+                <div class="bento-overlay absolute inset-0 flex flex-col justify-between p-5">
+                    <div class="flex items-center justify-between">
+                        <span class="font-serif italic text-goldMuted text-sm bg-obsidian/50 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-ivory/10">07</span>
+                        <span class="expand-icon w-8 h-8 rounded-full bg-obsidian/60 backdrop-blur-md flex items-center justify-center text-ivory border border-ivory/15"><i data-lucide="maximize-2" class="w-3.5 h-3.5"></i></span>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase tracking-[0.26em] text-turquoise font-medium block mb-0.5">Base de la ruta</span>
+                        <h2 class="font-serif text-2xl text-ivory leading-tight">Ciudad Valles</h2>
+                    </div>
+                </div>
+            </button>
+
+            <!-- 08. Cascadas de Micos -->
+            <button type="button" data-photo-index="6" data-category="cascadas" class="lightbox-trigger bento-card group relative lg:col-span-6 lg:row-span-1 rounded-2xl overflow-hidden bg-cardDark border border-ivory/10 text-left reveal focus:outline-none">
+                <img src="https://foodandpleasure.com/wp-content/uploads/2022/04/cascadas-micos-adventureland5.jpg" onerror="this.src='https://placehold.co/1200x700/101816/f3f1ed?text=Cascadas+de+Micos'" alt="Cascadas de Micos" loading="lazy" class="w-full h-full object-cover">
+                <div class="bento-overlay absolute inset-0 flex flex-col justify-between p-5 sm:p-6">
+                    <div class="flex items-center justify-between">
+                        <span class="font-serif italic text-goldMuted text-sm bg-obsidian/50 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-ivory/10">08</span>
+                        <span class="expand-icon w-8 h-8 rounded-full bg-obsidian/60 backdrop-blur-md flex items-center justify-center text-ivory border border-ivory/15"><i data-lucide="maximize-2" class="w-3.5 h-3.5"></i></span>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase tracking-[0.26em] text-turquoise font-medium block mb-0.5">Aguas turquesa</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl text-ivory leading-tight">Cascadas de Micos</h2>
+                    </div>
+                </div>
+            </button>
+
+            <!-- 09. Cascada de Minas Viejas -->
+            <button type="button" data-photo-index="8" data-category="cascadas" class="lightbox-trigger bento-card group relative lg:col-span-6 lg:row-span-1 rounded-2xl overflow-hidden bg-cardDark border border-ivory/10 text-left reveal focus:outline-none">
+                <img src="https://www.huasteca-potosina.com/_next/image?url=%2Fimagenes%2Fcascadas-minas-viejas%2Fhero.jpg&w=3840&q=75" onerror="this.src='https://placehold.co/1200x700/101816/f3f1ed?text=Cascada+de+Minas+Viejas'" alt="Cascada de Minas Viejas" loading="lazy" class="w-full h-full object-cover">
+                <div class="bento-overlay absolute inset-0 flex flex-col justify-between p-5 sm:p-6">
+                    <div class="flex items-center justify-between">
+                        <span class="font-serif italic text-goldMuted text-sm bg-obsidian/50 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-ivory/10">09</span>
+                        <span class="expand-icon w-8 h-8 rounded-full bg-obsidian/60 backdrop-blur-md flex items-center justify-center text-ivory border border-ivory/15"><i data-lucide="maximize-2" class="w-3.5 h-3.5"></i></span>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase tracking-[0.26em] text-turquoise font-medium block mb-0.5">El Naranjo · Cascadas gemelas</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl text-ivory leading-tight">Cascada de Minas Viejas</h2>
+                    </div>
+                </div>
+            </button>
+
+        </div>
+    </main>
 
     <!-- Minimal Footer -->
-    <footer class="border-t border-ivory/10 py-14 px-6 text-center bg-obsidian">
-        <p class="font-serif text-2xl sm:text-3xl italic text-ivory/90">La Huasteca Potosina</p>
-        <p class="text-[11px] uppercase tracking-[0.3em] text-ivory/45 mt-3">
-            Micos · Tamul · Puente de Dios · Minas Viejas · Golondrinas · Las Pozas
-        </p>
+    <footer class="border-t border-ivory/10 py-10 px-6 text-center bg-obsidian">
+        <p class="font-serif text-xl italic text-ivory/90">La Huasteca Potosina</p>
+        <p class="text-[10px] uppercase tracking-[0.28em] text-ivory/45 mt-1.5">Recorrido Visual</p>
     </footer>
 
-    <!-- Floating Glassmorphism Quick-Jump Pill Nav -->
-    <nav aria-label="Navegación de destinos" class="fixed bottom-5 sm:bottom-7 left-1/2 -translate-x-1/2 z-40 max-w-[94vw]">
-        <div id="pill-nav" class="flex items-center gap-1 sm:gap-1.5 px-2 py-2 rounded-full bg-forestDark/75 backdrop-blur-xl border border-ivory/15 shadow-2xl overflow-x-auto no-scrollbar">
-            <a href="#micos" data-nav="micos" class="nav-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-[11px] font-medium tracking-wider uppercase text-ivory/65 hover:text-ivory transition-all">Micos</a>
-            <a href="#tamul" data-nav="tamul" class="nav-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-[11px] font-medium tracking-wider uppercase text-ivory/65 hover:text-ivory transition-all">Tamul</a>
-            <a href="#puente-de-dios" data-nav="puente-de-dios" class="nav-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-[11px] font-medium tracking-wider uppercase text-ivory/65 hover:text-ivory transition-all">Puente de Dios</a>
-            <a href="#minas-viejas" data-nav="minas-viejas" class="nav-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-[11px] font-medium tracking-wider uppercase text-ivory/65 hover:text-ivory transition-all">Minas Viejas</a>
-            <a href="#golondrinas" data-nav="golondrinas" class="nav-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-[11px] font-medium tracking-wider uppercase text-ivory/65 hover:text-ivory transition-all">Golondrinas</a>
-            <a href="#las-pozas" data-nav="las-pozas" class="nav-pill whitespace-nowrap px-3.5 py-1.5 rounded-full text-[11px] font-medium tracking-wider uppercase text-ivory/65 hover:text-ivory transition-all">Las Pozas</a>
-        </div>
-    </nav>
-
-    <!-- 3. Immersive Fullscreen Cinema Lightbox -->
+    <!-- Fullscreen Cinema-Mode Lightbox -->
     <div id="lightbox" class="fixed inset-0 z-50 hidden opacity-0 items-center justify-center bg-obsidian/96 backdrop-blur-md">
-        <!-- Top Bar: Counter & Close -->
         <div class="absolute top-0 inset-x-0 px-6 sm:px-10 py-6 flex items-center justify-between z-20">
-            <span id="lightbox-counter" class="font-sans text-xs tracking-[0.28em] text-ivory/75">01 / 12</span>
-            <button id="lightbox-close" aria-label="Cerrar galería" class="w-11 h-11 rounded-full bg-ivory/10 hover:bg-ivory/20 text-ivory flex items-center justify-center transition-colors">
+            <span id="lightbox-counter" class="font-sans text-xs tracking-[0.28em] text-ivory/75">01 / 09</span>
+            <button id="lightbox-close" aria-label="Cerrar visor" class="w-11 h-11 rounded-full bg-ivory/10 hover:bg-ivory/20 text-ivory flex items-center justify-center transition-colors">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
         </div>
 
-        <!-- Prev / Next Controls -->
-        <button id="lightbox-prev" aria-label="Anterior" class="absolute left-3 sm:left-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-obsidian/60 hover:bg-ivory/15 border border-ivory/15 text-ivory flex items-center justify-center transition-all">
+        <button id="lightbox-prev" aria-label="Foto anterior" class="absolute left-3 sm:left-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-cardDark/80 hover:bg-ivory/15 border border-ivory/15 text-ivory flex items-center justify-center transition-all">
             <i data-lucide="chevron-left" class="w-6 h-6"></i>
         </button>
-        <button id="lightbox-next" aria-label="Siguiente" class="absolute right-3 sm:right-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-obsidian/60 hover:bg-ivory/15 border border-ivory/15 text-ivory flex items-center justify-center transition-all">
+        <button id="lightbox-next" aria-label="Siguiente foto" class="absolute right-3 sm:right-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-cardDark/80 hover:bg-ivory/15 border border-ivory/15 text-ivory flex items-center justify-center transition-all">
             <i data-lucide="chevron-right" class="w-6 h-6"></i>
         </button>
 
-        <!-- Image & Minimal Caption -->
         <figure class="relative w-full h-full flex flex-col items-center justify-center px-6 sm:px-24 py-20">
-            <img id="lightbox-img" src="" alt="" class="max-h-[76vh] max-w-full w-auto object-contain rounded-sm shadow-2xl">
+            <img id="lightbox-img" src="" alt="" class="max-h-[76vh] max-w-full w-auto object-contain rounded-lg shadow-2xl">
             <figcaption class="mt-6 text-center max-w-2xl">
                 <span id="lightbox-tag" class="text-[10px] uppercase tracking-[0.3em] text-turquoise font-medium"></span>
                 <h4 id="lightbox-title" class="font-serif text-2xl sm:text-3xl text-ivory mt-1"></h4>
-                <p id="lightbox-caption" class="text-xs sm:text-sm font-light text-ivory/70 mt-1.5"></p>
             </figcaption>
         </figure>
     </div>
 
     <script>
-        // --- CURATED PHOTO-ESSAY DATA (Strictly the 6 destinations) ---
-        const destinations = [
+        // Photo data array matching the gallery cards
+        const photos = [
             {
-                id: 'micos',
-                number: '01',
-                name: 'Cascadas de Micos',
-                tag: 'CASCADAS ESCALONADAS',
-                poetic: 'Siete saltos de agua color jade descendiendo entre roca caliza y selva viva.',
-                layout: 'spread-full-first',
-                photos: [
-                    {
-                        src: 'https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1800&q=85',
-                        title: 'Cascadas de Micos',
-                        caption: 'Terrazas naturales donde el río esculpe pozas turquesa.'
-                    },
-                    {
-                        src: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=85',
-                        title: 'Bruma de la Mañana',
-                        caption: 'Luz temprana filtrándose entre los árboles sobre el cañón.'
-                    },
-                    {
-                        src: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=85',
-                        title: 'Caudal Esmeralda',
-                        caption: 'Aguas tranquilas antes del próximo descenso.'
-                    }
-                ]
+                src: 'https://images.unsplash.com/photo-1679157381725-a9c451f77462?q=80&w=772&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+                tag: 'Punto de partida',
+                title: 'Querétaro'
             },
             {
-                id: 'tamul',
-                number: '02',
-                name: 'Cascada de Tamul',
-                tag: 'CASCADA MONUMENTAL',
-                poetic: 'Ciento cinco metros de caída vertical sobre el azul irreal del río Tampaón.',
-                layout: 'full-bleed-hero',
-                photos: [
-                    {
-                        src: 'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=2000&q=85',
-                        title: 'Cascada de Tamul',
-                        caption: 'La cortina de agua más alta y majestuosa de San Luis Potosí.'
-                    },
-                    {
-                        src: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=85',
-                        title: 'Río Tampaón',
-                        caption: 'Remar entre paredes de piedra caliza hacia la gran caída.'
-                    }
-                ]
+                src: 'https://plus.unsplash.com/premium_photo-1680101647516-98cf43a797d0?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+                tag: 'Primera parada',
+                title: 'San Luis Potosí'
             },
             {
-                id: 'puente-de-dios',
-                number: '03',
-                name: 'Puente de Dios',
-                tag: 'CAVERNA & POZA',
-                poetic: 'Tamasopo: un santuario azul zafiro donde la luz entra desde lo alto de la roca.',
-                layout: 'asymmetric-pair',
-                photos: [
-                    {
-                        src: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=85',
-                        title: 'Puente de Dios, Tamasopo',
-                        caption: 'Poza profunda de tonos zafiro bajo el arco natural de piedra.'
-                    },
-                    {
-                        src: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85',
-                        title: 'Reflejo Turquesa',
-                        caption: 'El contraste mineral del agua iluminada por rayos cenitales.'
-                    }
-                ]
+                src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFm91lT17ECtWrvzdCEEMQUuogD-qSDoHxCWNrXP1CPbnnl2YbYpFp3Qc&s=10',
+                tag: 'Manantial',
+                title: 'Laguna de la Media Luna'
             },
             {
-                id: 'minas-viejas',
-                number: '04',
-                name: 'Cascada de Minas Viejas',
-                tag: 'CASCADA TURQUESA',
-                poetic: 'Dos velos gemelos cayendo en silencio sobre una de las pozas más serenas de la región.',
-                layout: 'spread-full-first',
-                photos: [
-                    {
-                        src: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1800&q=85',
-                        title: 'Cascada de Minas Viejas',
-                        caption: 'Selva densa abrazando la poza de azul lechoso y cristalino.'
-                    },
-                    {
-                        src: 'https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=85',
-                        title: 'Dosel Tropical',
-                        caption: 'Verdes profundos que resguardan la caída de agua.'
-                    },
-                    {
-                        src: 'https://images.unsplash.com/photo-1426604966848-d7adac402bff?auto=format&fit=crop&w=1200&q=85',
-                        title: 'Valle del Río',
-                        caption: 'Horizontes húmedos de la sierra huasteca.'
-                    }
-                ]
+                src: 'https://upload.wikimedia.org/wikipedia/commons/a/a6/Parroquia_de_Santa_Catarina_de_Alejandr%C3%ADa_Rioverde.jpg?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original',
+                tag: 'Parada gastronómica',
+                title: 'Rioverde'
             },
             {
-                id: 'golondrinas',
-                number: '05',
-                name: 'Sótano de las Golondrinas',
-                tag: 'SÓTANO NATURAL',
-                poetic: 'Un abismo vertical de vértigo y silencio donde el amanecer cobra vuelo en espiral.',
-                layout: 'full-bleed-hero',
-                photos: [
-                    {
-                        src: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=85',
-                        title: 'Sótano de las Golondrinas',
-                        caption: 'Profundidad kárstica rodeada de neblina al despuntar el alba.'
-                    },
-                    {
-                        src: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=85',
-                        title: 'Primeras Luces',
-                        caption: 'El instante exacto en que la selva despierta sobre el abismo.'
-                    }
-                ]
+                src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKNYGJE_wbTWkk2ki8YAVeLen7DqboNelzMf__9OoINVEwLxr4YwcL60s&s=10',
+                tag: 'Tamasopo',
+                title: 'Puente de Dios'
             },
             {
-                id: 'las-pozas',
-                number: '06',
-                name: 'Las Pozas',
-                tag: 'SURREALISMO EN XILITLA',
-                poetic: 'El Jardín Escultórico de Edward James: concreto onírico abrazado por la niebla y las orquídeas.',
-                layout: 'asymmetric-pair',
-                photos: [
-                    {
-                        src: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1600&q=85',
-                        title: 'Las Pozas, Xilitla',
-                        caption: 'Escaleras hacia el cielo emergiendo de la selva subtropical.'
-                    },
-                    {
-                        src: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=85',
-                        title: 'Arquitectura Onírica',
-                        caption: 'Columnas, arcos y cascadas donde el arte y la jungla se confunden.'
-                    }
-                ]
+                src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJdoBisTtb8Wu7SA_LpTAAe6b2M0k5n_wxQgBFdQNZtE0JBK1tBKJHyGE6&s=10',
+                tag: 'Base de la ruta',
+                title: 'Ciudad Valles'
+            },
+            {
+                src: 'https://foodandpleasure.com/wp-content/uploads/2022/04/cascadas-micos-adventureland5.jpg',
+                tag: 'Aguas turquesa',
+                title: 'Cascadas de Micos'
+            },
+            {
+                src: 'https://www.huasteca-potosina.com/_next/image?url=%2Fimagenes%2Fcascada-de-tamul%2Fhero.jpg&w=3840&q=75',
+                tag: 'Río Tampaón · 105 metros',
+                title: 'Cascada de Tamul'
+            },
+            {
+                src: 'https://www.huasteca-potosina.com/_next/image?url=%2Fimagenes%2Fcascadas-minas-viejas%2Fhero.jpg&w=3840&q=75',
+                tag: 'El Naranjo · Cascadas gemelas',
+                title: 'Cascada de Minas Viejas'
             }
         ];
-
-        // Flatten all photos for sequential Lightbox browsing
-        const allPhotos = [];
-        destinations.forEach(dest => {
-            dest.photos.forEach(photo => {
-                allPhotos.push({
-                    src: photo.src,
-                    title: photo.title,
-                    caption: photo.caption,
-                    tag: dest.tag
-                });
-            });
-        });
-
-        // --- RENDER LOOKBOOK SECTIONS ---
-        const main = document.getElementById('lookbook-main');
-        let globalPhotoIdx = 0;
-
-        destinations.forEach(dest => {
-            const section = document.createElement('section');
-            section.id = dest.id;
-            section.className = 'destination-section pt-24 sm:pt-32 scroll-mt-6';
-
-            // Section Editorial Header
-            const headerHTML = `
-                <div class="max-w-7xl mx-auto px-6 sm:px-10 mb-8 sm:mb-12 reveal">
-                    <div class="flex items-baseline gap-4 mb-2">
-                        <span class="font-serif italic text-goldMuted text-lg sm:text-xl">${dest.number}</span>
-                        <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.32em] text-turquoise font-medium">${dest.tag}</span>
-                    </div>
-                    <h2 class="font-serif text-4xl sm:text-6xl font-medium text-ivory tracking-tight">${dest.name}</h2>
-                    <p class="mt-3 text-sm sm:text-base font-light text-ivory/65 max-w-xl leading-relaxed">${dest.poetic}</p>
-                </div>
-            `;
-
-            let galleryHTML = '';
-
-            const buildCard = (photo, idx, aspectClass, roundedClass = 'rounded-sm') => `
-                <button type="button" data-photo-index="${idx}" class="lightbox-trigger photo-frame group relative w-full ${aspectClass} overflow-hidden ${roundedClass} bg-forestDark text-left block reveal focus:outline-none">
-                    <img
-                        src="${photo.src}"
-                        onerror="this.src='https://placehold.co/1400x900/101a16/f4f1ea?text=${encodeURIComponent(photo.title)}'"
-                        alt="${photo.title}"
-                        loading="lazy"
-                        class="w-full h-full object-cover"
-                    >
-                    <div class="photo-overlay absolute inset-0 opacity-75 group-hover:opacity-100 flex flex-col justify-end p-5 sm:p-7">
-                        <span class="text-[10px] uppercase tracking-[0.28em] text-turquoise mb-1 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">${dest.tag}</span>
-                        <h3 class="font-serif text-xl sm:text-2xl text-ivory leading-tight">${photo.title}</h3>
-                        <p class="text-xs font-light text-ivory/75 mt-1 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 delay-75 line-clamp-1">${photo.caption}</p>
-                    </div>
-                </button>
-            `;
-
-            if (dest.layout === 'full-bleed-hero') {
-                const p0 = dest.photos[0];
-                const idx0 = globalPhotoIdx++;
-                const p1 = dest.photos[1];
-                const idx1 = globalPhotoIdx++;
-
-                galleryHTML = `
-                    <div class="w-full">
-                        ${buildCard(p0, idx0, 'aspect-[16/10] sm:aspect-[21/9]', 'rounded-none')}
-                    </div>
-                    <div class="max-w-5xl mx-auto px-6 sm:px-10 mt-5 sm:mt-8">
-                        ${buildCard(p1, idx1, 'aspect-[16/10]')}
-                    </div>
-                `;
-            } else if (dest.layout === 'spread-full-first') {
-                const p0 = dest.photos[0];
-                const idx0 = globalPhotoIdx++;
-                const p1 = dest.photos[1];
-                const idx1 = globalPhotoIdx++;
-                const p2 = dest.photos[2];
-                const idx2 = globalPhotoIdx++;
-
-                galleryHTML = `
-                    <div class="max-w-7xl mx-auto px-6 sm:px-10 space-y-5 sm:space-y-6">
-                        ${buildCard(p0, idx0, 'aspect-[16/10] sm:aspect-[16/9]')}
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-                            ${buildCard(p1, idx1, 'aspect-[4/3]')}
-                            ${buildCard(p2, idx2, 'aspect-[4/3]')}
-                        </div>
-                    </div>
-                `;
-            } else {
-                // asymmetric-pair
-                const p0 = dest.photos[0];
-                const idx0 = globalPhotoIdx++;
-                const p1 = dest.photos[1];
-                const idx1 = globalPhotoIdx++;
-
-                galleryHTML = `
-                    <div class="max-w-7xl mx-auto px-6 sm:px-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-end">
-                        <div class="lg:col-span-8">
-                            ${buildCard(p0, idx0, 'aspect-[16/11]')}
-                        </div>
-                        <div class="lg:col-span-4">
-                            ${buildCard(p1, idx1, 'aspect-[4/5]')}
-                        </div>
-                    </div>
-                `;
-            }
-
-            section.innerHTML = headerHTML + galleryHTML;
-            main.appendChild(section);
-        });
 
         // Initialize Lucide icons
         lucide.createIcons();
 
-        // --- INTERSECTION OBSERVER: SCROLL REVEAL ---
+        // Staggered Scroll-Reveal Animation using IntersectionObserver
         const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
+            entries.forEach((entry, i) => {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
+                    setTimeout(() => {
+                        entry.target.classList.add('is-visible');
+                    }, (i % 4) * 70);
                     revealObserver.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        }, { threshold: 0.08 });
 
         document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-        // --- INTERSECTION OBSERVER: ACTIVE PILL NAV ---
-        const navPills = document.querySelectorAll('.nav-pill');
-        const sectionObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const id = entry.target.id;
-                    navPills.forEach(pill => {
-                        const isActive = pill.getAttribute('data-nav') === id;
-                        if (isActive) {
-                            pill.classList.add('bg-ivory', 'text-obsidian');
-                            pill.classList.remove('text-ivory/65');
-                            pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-                        } else {
-                            pill.classList.remove('bg-ivory', 'text-obsidian');
-                            pill.classList.add('text-ivory/65');
-                        }
-                    });
-                }
+        // Interactive Category Filter Logic
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('.bento-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter');
+
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-ivory', 'text-obsidian', 'border-ivory');
+                    b.classList.add('bg-cardDark/80', 'text-ivory/75', 'border-ivory/15');
+                });
+                btn.classList.add('bg-ivory', 'text-obsidian', 'border-ivory');
+                btn.classList.remove('bg-cardDark/80', 'text-ivory/75', 'border-ivory/15');
+
+                cards.forEach(card => {
+                    const match = filter === 'all' || card.getAttribute('data-category') === filter;
+                    if (match) {
+                        card.classList.remove('hidden');
+                        requestAnimationFrame(() => card.classList.add('is-visible'));
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
             });
-        }, { rootMargin: '-40% 0px -50% 0px' });
+        });
 
-        document.querySelectorAll('.destination-section').forEach(sec => sectionObserver.observe(sec));
-
-        // --- FULLSCREEN CINEMA LIGHTBOX ---
+        // Fullscreen Cinema-Mode Lightbox Controls
         const lightbox = document.getElementById('lightbox');
         const lbImg = document.getElementById('lightbox-img');
         const lbCounter = document.getElementById('lightbox-counter');
         const lbTag = document.getElementById('lightbox-tag');
         const lbTitle = document.getElementById('lightbox-title');
-        const lbCaption = document.getElementById('lightbox-caption');
-
-        let currentLightboxIndex = 0;
+        let currentIndex = 0;
 
         function pad(n) {
             return String(n).padStart(2, '0');
         }
 
         function updateLightbox() {
-            const item = allPhotos[currentLightboxIndex];
+            const item = photos[currentIndex];
             lbImg.src = item.src;
             lbImg.alt = item.title;
-            lbCounter.textContent = `${pad(currentLightboxIndex + 1)} / ${pad(allPhotos.length)}`;
+            lbCounter.textContent = `${pad(currentIndex + 1)} / ${pad(photos.length)}`;
             lbTag.textContent = item.tag;
             lbTitle.textContent = item.title;
-            lbCaption.textContent = item.caption;
         }
 
         function openLightbox(index) {
-            currentLightboxIndex = index;
+            currentIndex = index;
             updateLightbox();
             lightbox.classList.remove('hidden');
             lightbox.classList.add('flex');
@@ -508,16 +474,16 @@
                 lightbox.classList.add('hidden');
                 lightbox.classList.remove('flex');
                 document.body.style.overflow = '';
-            }, 300);
+            }, 280);
         }
 
         function prevPhoto() {
-            currentLightboxIndex = (currentLightboxIndex - 1 + allPhotos.length) % allPhotos.length;
+            currentIndex = (currentIndex - 1 + photos.length) % photos.length;
             updateLightbox();
         }
 
         function nextPhoto() {
-            currentLightboxIndex = (currentLightboxIndex + 1) % allPhotos.length;
+            currentIndex = (currentIndex + 1) % photos.length;
             updateLightbox();
         }
 
