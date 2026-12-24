@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mapa Huasteca Año Nuevo</title>
+<meta name="claude:search" content="Mapa interactivo de un viaje por carretera de cuatro días a la Huasteca Potosina, de Querétaro a Ciudad Valles. Se elige un día para ver el recorrido marcado, las paradas con horario, costos de referencia, lugares opcionales y culturales, y links a Google Maps. Parecido a un itinerario de viaje con mapa de ruta.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3faf8,#071c17);--ink:light-dark(#0b2a22,#e4f4ef);--mut:light-dark(#4d6a62,#9dbcb3);--card:light-dark(#ffffff,#0e2c24);--line:light-dark(#d3e6e0,#1f463b);--land:light-dark(#e6f2e9,#0c261f);--deep:#0b3d30;--tq:#12a9a3;--hot:#ff6a3d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--deep);color:#eafaf6;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.4rem)}
+header h1{font-size:clamp(32px,5vw,50px)}
+header p{margin:.6rem 0 0;color:#b9e3d9;max-width:62ch}
+.opt{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.2rem;align-items:center}
+.opt span{color:#b9e3d9;font-size:15px;margin-right:4px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.opt button{background:transparent;color:#eafaf6;border-color:#2f7461}
+.opt button[aria-pressed=true]{background:var(--tq);border-color:var(--tq);color:#032a24}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.mapbox{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:10px;position:sticky;top:12px}
+@media(max-width:860px){.mapbox{position:static}}
+svg{width:100%;height:auto;display:block}
+.note{font-size:13px;color:var(--mut);margin:6px 8px 2px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.tabs button{flex:none}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dayhead{margin:18px 0 6px}
+.dayhead h2{font-size:clamp(24px,3vw,32px)}
+.meta{color:var(--mut);margin:.3rem 0 0}
+ol{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+li button{width:100%;text-align:left;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;border-radius:16px;padding:12px 14px;min-height:0;font-weight:400}
+li button[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset}
+.num{width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:700 14px Sora,sans-serif}
+.tm{font-weight:600;color:var(--c)}
+.nm{font-weight:600}
+.ds{color:var(--mut);font-size:15px;margin-top:2px}
+.cost{display:inline-block;margin-top:6px;font-size:14px;font-weight:600;background:color-mix(in srgb,var(--c) 14%,transparent);padding:2px 10px;border-radius:999px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--hot);color:#2a0d02;font-weight:600;text-decoration:none}
+.warn{margin-top:14px;border-radius:16px;padding:12px 16px;background:color-mix(in srgb,var(--hot) 14%,var(--card));font-size:15px}
+.lower{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
+.lower h3{font-size:22px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.row b{white-space:nowrap}
+.todo li{padding:10px 0;border-bottom:1px solid var(--line)}
+.src{font-size:13px;color:var(--mut);margin-top:10px}
+@media(prefers-reduced-motion:no-preference){.seg{transition:stroke .25s,stroke-width .25s,opacity .25s}}
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <h1>Huasteca Potosina, 31 dic al 3 ene</h1>
+    <p>Elige un día para ver el recorrido y toca una parada para ver detalles. Base: cabaña en Ciudad Valles de viernes a domingo.</p>
+    <div class="opt" role="group" aria-label="Hora de salida del jueves">
+      <span>¿A qué hora salen el jueves?</span>
+      <button id="optA" aria-pressed="true">4 o 6 PM: dormir en SLP</button>
+      <button id="optB" aria-pressed="false">2 PM: dormir en Rioverde</button>
+    </div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap grid">
+    <div class="mapbox">
+      <svg id="map" role="img" aria-label="Mapa del recorrido"></svg>
+      <p class="note">Ubicaciones aproximadas y líneas rectas entre paradas. El camino real y los tiempos exactos están en los botones de Google Maps.</p>
+    </div>
+    <section>
+      <div class="tabs" id="tabs" role="group" aria-label="Día"></div>
+      <div id="day"></div>
+    </section>
+  </div>
+</main>
+
+<section class="band" style="background:var(--card);border-top:1px solid var(--line)">
+  <div class="wrap lower">
+    <div>
+      <h3>Costos de referencia</h3>
+      <div id="costs"></div>
+      <p class="src">Según el PDF de Luis. Lleven efectivo: muchos parajes no aceptan tarjeta.</p>
+    </div>
+    <div>
+      <h3>Pendientes antes de salir</h3>
+      <ul class="todo" style="list-style:none;padding:0;margin:0">
+        <li>Reservar la noche del jueves (SLP o Rioverde, según la hora de salida).</li>
+        <li>Reservar la cabaña en Valles o a 15–20 min, con estacionamiento cerrado.</li>
+        <li>Tamul no se reserva: lleguen al embarcadero de Tanchachín a las 8 AM, porque en temporada alta hay fila para las lanchas.</li>
+        <li>Llegar a cada paraje a la hora en que abre: es temporada alta.</li>
+        <li>Manejar el tramo Rioverde, Rayón, Ciudad Valles solo de día.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const P={
+ qro:{n:'Querétaro',c:[20.59,-100.39],l:[16,8,'start']},
+ slp:{n:'San Luis Potosí',c:[22.15,-100.98],l:[16,8,'start']},
+ rv:{n:'Rioverde',c:[21.93,-99.99],l:[-14,-14,'end']},
+ ml:{n:'Laguna de la Media Luna',c:[21.86,-100.02],l:[0,40,'middle']},
+ ray:{n:'Rayón',c:[21.84,-99.65],l:[0,40,'middle']},
+ val:{n:'Ciudad Valles',c:[21.99,-99.01],l:[0,-22,'middle']},
+ tml:{n:'Tamul y Cueva del Agua',c:[21.81,-99.19],l:[-18,8,'end']},
+ ttc:{n:'Zona arqueológica Tamtoc',c:[21.97,-98.72],l:[-30,42,'middle']},
+ mic:{n:'Cascadas de Micos',c:[22.10,-99.15],l:[0,-22,'middle']},
+ pdd:{n:'Puente de Dios',c:[21.945,-99.41],l:[-10,-20,'end']},
+ tms:{n:'Cascadas de Tamasopo',c:[21.925,-99.39],l:[10,36,'start']}
+};
+const X=lon=>(lon+101.15)*372, Y=lat=>(22.4-lat)*400, W=Math.round(2.95*372), H=Math.round(1.98*400);
+const gm=(o,d,w)=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(o)+'&destination='+encodeURIComponent(d)+(w?'&waypoints='+encodeURIComponent(w.join('|')):'')+'&travelmode=driving';
+const gs=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const Q='Querétaro, Qro.',S='San Luis Potosí, S.L.P.',R='Rioverde, S.L.P.',V='Ciudad Valles, S.L.P.';
+const days=opt=>[
+ {id:'jue',tab:'Jue 31',c:'#ff6a3d',title:opt==='A'?'Salida en la tarde y noche en SLP':'Salida temprano y noche en Rioverde',
+  meta:opt==='A'?'Unas 2 h 15 min de manejo por la 57.':'Unas 4 h de manejo por la 57 y la 70.',
+  route:opt==='A'?['qro','slp']:['qro','slp','rv'],
+  stops:opt==='A'?[
+   {p:'qro',t:'4 o 6 PM',d:'Salir desde Mabesa.'},
+   {p:'slp',t:'7 a 9 PM',d:'Llegar, cenar de Año Nuevo y dormir. La 57 es autopista con mucho tráfico.'}]:[
+   {p:'qro',t:'2 PM',d:'Salir desde Mabesa.'},
+   {p:'rv',t:'~6:30 PM',d:'Llegar y dormir. No seguir a Valles: ya sería de noche por el tramo Rayón.'}],
+  links:[['Ver en Google Maps',opt==='A'?gm(Q,S):gm(Q,R)]]},
+ {id:'vie',tab:'Vie 1',c:'#12a9a3',title:'Media Luna y Puente de Dios',
+  meta:'Unas 5 h de manejo en el día, todo con luz. Puente de Dios queda de paso entre Rayón y Valles.',
+  route:opt==='A'?['slp','ml','rv','ray','pdd','val']:['rv','ml','rv','ray','pdd','val'],
+  stops:[
+   opt==='A'?{p:'slp',t:'7:00 AM',d:'Salir de SLP hacia Rioverde (unas 2 h).'}:{p:'rv',t:'8:30 AM',d:'Salir del hotel, la Media Luna está a 20 min.'},
+   {p:'ml',t:'9:15 AM',d:'Nadar, esnórquel y kayak en agua de 27 a 30 °C. El 1 de enero en la mañana suele estar tranquilo.',k:'$150 + chaleco, esnórquel ~$200'},
+   {p:'rv',t:'12:00 PM',d:'Comer tamborcitos en Rioverde.'},
+   {p:'ray',t:'1:00 PM',d:'Salir hacia Tamasopo pasando Rayón de día. Caseta La Pitahaya.',k:'$192 caseta'},
+   {p:'pdd',t:'2:15 a 4:30 PM',d:'Nadar bajo el arco y la cueva de agua turquesa. Abre de 8 a 18 h. Chaleco obligatorio.',k:'$30 a $150 + chaleco, según la fuente'},
+   {p:'val',t:'~5:30 PM',d:'Llegar a la cabaña antes de que oscurezca (como 1 h desde Tamasopo).'}],
+  links:[['Ver en Google Maps',gm(opt==='A'?S:R,V,['Laguna de la Media Luna, Rioverde, S.L.P.',R,'Puente de Dios, Tamasopo, S.L.P.'])]]},
+ {id:'sab',tab:'Sáb 2',c:'#2f6fe0',title:'Tamul, Cueva del Agua y museo',
+  meta:'Unas 2 h de manejo en total, ida y vuelta desde Valles, todo de día.',
+  route:['val','tml','val'],
+  stops:[
+   {p:'val',t:'7:00 AM',d:'Salir de la cabaña hacia Tanchachín (como 1 h).'},
+   {p:'tml',t:'8:00 AM',d:'Lancha a remo río arriba hasta la Cascada de Tamul, la más alta del estado (105 m). Son de 3 a 4 h y sí se rema.',k:'Lancha ~$200 por persona (puede haber subido)'},
+   {p:'tml',t:'11:30 AM',d:'Cueva del Agua: cenote cristalino junto al embarcadero, para nadar y descansar. Comer por ahí.'},
+   {p:'val',t:'3:00 PM',d:'Regreso a Valles.'},
+   {p:'val',t:'4:00 PM',d:'Museo Regional Huasteco Joaquín Meade: más de 10,000 piezas de la región. Confirmen horario; si está cerrado, tarde libre en la cabaña.'}],
+  links:[['Ver en Google Maps',gm(V,V,['Cueva del Agua, Tanchachín, Aquismón, S.L.P.','Museo Regional Huasteco Joaquín Meade, Ciudad Valles, S.L.P.'])]]},
+ {id:'dom',tab:'Dom 3',c:'#c2378a',title:'Micos y regreso',
+  meta:'Unas 6 h de manejo en el día. Lo importante es salir de Tamasopo a más tardar a las 3, para pasar Rioverde y la carretera a SLP con luz.',
+  route:['val','mic','tms','ray','rv','slp','qro'],
+  stops:[
+   {p:'mic',t:'8:00 a 11:00 AM',d:'Saltos en pozas turquesa, a 20 min de Valles. El recorrido de saltos dura de 2 a 3 h: lleguen cuando abran. Lleven ropa seca para el camino.',k:'~$100, circuito de 7 saltos desde $750'},
+   {p:'tms',t:'12:00 a 2:30 PM',d:'Tres caídas de 20 m con pozas para nadar, y comer ahí mismo. Si se pueden, quédense hasta las 3, no más tarde.',k:'$200 + estacionamiento'},
+   {p:'ray',t:'2:30 PM',d:'Salir de regreso. Llenen el tanque antes.'},
+   {p:'rv',t:'~4:00 PM',d:'Pasan por Rioverde sin bajarse: solo es el camino.'},
+   {p:'slp',t:'~6:00 PM',d:'Pasan por SLP sin parar, justo cuando oscurece. De aquí a Querétaro es la 57, autopista.'},
+   {p:'qro',t:'~8:30 PM',d:'Llegada a Querétaro.'}],
+  links:[['Ver en Google Maps',gm(V,Q,['Cascadas de Micos, Ciudad Valles, S.L.P.','Cascadas de Tamasopo, S.L.P.'])]]},
+ {id:'ext',tab:'Extras',c:'#7a5cd6',title:'Opcionales y culturales',
+  meta:'No están en el plan. Van si les queda.',
+  route:[],
+  stops:[
+   {p:'ttc',t:'Cultural',d:'Antigua ciudad huasteca con unas 70 estructuras y la escultura conocida como la Venus de Tamtoc. Abre diario de 9 a 17 h, a como 1 h de Valles. Cabría el sábado en la tarde en lugar del museo, pero llegan justos antes de que cierre.',k:'Costo: confirmar en taquilla'},
+   {p:'slp',t:'Cultural',d:'Centro histórico de San Luis Potosí: Plaza de Armas y Calzada de Guadalupe. Solo cabe si duermen en SLP el jueves, como paseo de Año Nuevo en la noche.'}],
+  links:[['Tamtoc en Google Maps',gs('Zona Arqueológica Tamtoc, Tamuín, S.L.P.')],['Centro de SLP en Google Maps',gs('Plaza de Armas, San Luis Potosí, S.L.P.')]]}
+];
+let opt='A',sel='todo',stopSel=-1;
+try{const s=localStorage.getItem('hq-opt');if(s==='A'||s==='B')opt=s}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const svg=document.getElementById('map');
+svg.setAttribute('viewBox','0 0 '+W+' '+H);
+function drawMap(){
+ const D=days(opt),act=sel==='todo'?D.filter(d=>d.id!=='ext'):D.filter(d=>d.id===sel);
+ const pt=k=>[X(P[k].c[1]),Y(P[k].c[0])];
+ let g='<rect width="'+W+'" height="'+H+'" rx="16" fill="var(--land)"/>';
+ // north + scale (50 km)
+ g+='<g transform="translate('+(W-70)+','+(H-150)+')" fill="var(--mut)"><path d="M0 -34 L12 0 L0 -8 L-12 0Z"/><text y="26" text-anchor="middle" font-size="22" font-weight="600">N</text></g>';
+ const km=50/111*400;
+ g+='<g transform="translate(40,'+(H-50)+')"><rect width="'+km+'" height="8" rx="4" fill="var(--mut)"/><text y="-12" font-size="22" fill="var(--mut)">50 km</text></g>';
+ for(const d of D){
+  const on=act.includes(d);
+  for(let i=0;i<d.route.length-1;i++){const a=pt(d.route[i]),b=pt(d.route[i+1]);
+   g+='<line class="seg" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+(on?d.c:'var(--line)')+'" stroke-width="'+(on?9:5)+'" stroke-linecap="round" opacity="'+(on?.9:1)+'"/>';}
+ }
+ // Rayón warning
+ const r=pt('ray');g+='<circle cx="'+r[0]+'" cy="'+r[1]+'" r="22" fill="none" stroke="#ff6a3d" stroke-width="3" stroke-dasharray="6 6"/>';
+ const shown=new Set(act.flatMap(d=>d.stops.map(s=>s.p)));
+ for(const k in P){const [x,y]=pt(k),o=shown.has(k),L=P[k].l;
+  g+='<circle cx="'+x+'" cy="'+y+'" r="'+(o?11:7)+'" fill="'+(o?'var(--ink)':'var(--mut)')+'" stroke="var(--card)" stroke-width="4" opacity="'+(o?1:.5)+'"/>';
+  if(o||k==='qro'||k==='slp')g+='<text x="'+(x+L[0])+'" y="'+(y+L[1])+'" text-anchor="'+L[2]+'" font-size="'+(o?25:21)+'" font-weight="'+(o?700:500)+'" fill="'+(o?'var(--ink)':'var(--mut)')+'" stroke="var(--land)" stroke-width="7" paint-order="stroke" font-family="Inter,sans-serif">'+esc(P[k].n)+'</text>';}
+ if(sel!=='todo'){const d=act[0];d.stops.forEach((s,i)=>{const [x,y]=pt(s.p);if(i===stopSel)g+='<circle cx="'+x+'" cy="'+y+'" r="26" fill="none" stroke="'+d.c+'" stroke-width="5"/>';});}
+ svg.innerHTML=g;
+}
+function drawTabs(){
+ const D=days(opt);
+ document.getElementById('tabs').innerHTML=[['todo','Todo el viaje']].concat(D.map(d=>[d.id,d.tab])).map(([id,t])=>'<button id="tab-'+id+'" data-id="'+id+'" aria-pressed="'+(sel===id)+'">'+esc(t)+'</button>').join('');
+}
+function drawDay(){
+ const D=days(opt),el=document.getElementById('day');
+ const list=sel==='todo'?D.filter(d=>d.id!=='ext'):D.filter(d=>d.id===sel);
+ el.innerHTML=list.map(d=>'<div class="dayhead"><h2>'+esc(d.tab)+' · '+esc(d.title)+'</h2><p class="meta">'+esc(d.meta)+'</p></div>'+
+  '<ol>'+d.stops.map((s,i)=>'<li><button style="--c:'+d.c+'" data-day="'+d.id+'" data-i="'+i+'" aria-pressed="'+(sel===d.id&&stopSel===i)+'"><span class="num">'+(i+1)+'</span><span><span class="tm">'+esc(s.t)+'</span> · <span class="nm">'+esc(P[s.p].n)+'</span><div class="ds">'+esc(s.d)+'</div>'+(s.k?'<span class="cost">'+esc(s.k)+'</span>':'')+'</span></button></li>').join('')+'</ol>'+
+  (d.links.length?'<div class="links">'+d.links.map(([t,u])=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'</a>').join('')+'</div>':'')).join('')+
+  (sel==='todo'?'<div class="links"><a href="'+esc(gm(Q,Q,['Laguna de la Media Luna, Rioverde, S.L.P.',V,'Puente de Dios, Tamasopo, S.L.P.']))+'" target="_blank" rel="noopener">Ver viaje completo en Google Maps</a></div>':'')+
+  '<div class="warn">El círculo punteado en Rayón marca el tramo Rioverde, Rayón, Ciudad Valles: manejarlo solo de día.</div>';
+}
+function render(){drawTabs();drawDay();drawMap();
+ document.getElementById('optA').setAttribute('aria-pressed',opt==='A');document.getElementById('optB').setAttribute('aria-pressed',opt==='B');}
+document.getElementById('optA').onclick=()=>{opt='A';try{localStorage.setItem('hq-opt','A')}catch(e){}render()};
+document.getElementById('optB').onclick=()=>{opt='B';try{localStorage.setItem('hq-opt','B')}catch(e){}render()};
+document.getElementById('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=b.dataset.id;stopSel=-1;render()};
+document.getElementById('day').onclick=e=>{const b=e.target.closest('button[data-day]');if(!b)return;sel=b.dataset.day;stopSel=+b.dataset.i;render();
+ if(innerWidth<860)document.querySelector('.mapbox').scrollIntoView({behavior:'smooth',block:'start'})};
+const costs=[['Laguna de la Media Luna','$150 + chaleco'],['Lancha a Tamul','~$200 por persona'],['Cascadas de Micos','~$100'],['Puente de Dios','$30 a $150 + chaleco'],['Cascadas de Tamasopo (opcional)','$200 + estac.'],['Caseta La Pitahaya','$192 por tramo']];
+document.getElementById('costs').innerHTML=costs.map(([a,b])=>'<div class="row"><span>'+esc(a)+'</span><b>'+esc(b)+'</b></div>').join('');
+render();
+}
+</script>
+
+</html>
